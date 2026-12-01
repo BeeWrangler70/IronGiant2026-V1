@@ -125,7 +125,7 @@ public class Autonomous3OpMode extends OpMode {
                 */
 
 
-                robot.drive(3,.8,.25);            // drive backwards to leave the wall
+                robot.drive(3,.7,.25);            // drive backwards to leave the wall
 
                 currentState = AutoState.DONE;
                 break;

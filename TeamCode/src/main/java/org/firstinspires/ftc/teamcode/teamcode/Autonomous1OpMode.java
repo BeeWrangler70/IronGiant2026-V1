@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
+// maybe add button for auto angle 1220
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
  * and HardwareAndFunctions / Proportional Controllers for precise movement.
@@ -135,8 +135,8 @@ public class Autonomous1OpMode extends OpMode {
 
                          // drive backwards to leave the wall
                 robot.strafe( -24, 0.60,0.15);      // Strafe in the direction of our colors flower
-                robot.turnTo( 17, 0.60, 0.15);
-                robot.drive(-81,.8,.25);
+                robot.turnTo( 17, 0.50, 0.15);
+                robot.drive(-81,.5,.27);
                 // drive robot backwards towards parking spot
                       // Strafe into the parking spot
                 currentState = AutoState.DONE;

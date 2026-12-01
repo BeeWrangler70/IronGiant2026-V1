@@ -129,7 +129,7 @@ public class Autonomous2OpMode extends OpMode {
 
                 robot.drive(-9,.8,.25);            // drive backwards to leave the wall
                 robot.turnTo( 6, 0.60,0.15);      // Strafe in the direction of our colors flower
-                robot.strafe(44,.8,.25);            // drive robot backwards towards parking spot
+                robot.strafe(44,.6,.25);            // drive robot backwards towards parking spot
                       // Strafe into the parking spot
                 currentState = AutoState.DONE;
                 break;
