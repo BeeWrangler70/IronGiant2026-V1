@@ -29,8 +29,8 @@ public class TelopFieldCentric extends TeleOp {
         // --- Field-Centric Transformation ---
         double botHeading = robot.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);  //from Claude
 
-        double rotX = strafeInput * Math.cos(-botHeading) - driveInput * Math.sin(-botHeading);
-        double rotY = strafeInput * Math.sin(-botHeading) + driveInput * Math.cos(-botHeading);
+        double rotX = strafeInput * Math.cos(botHeading) - driveInput * Math.sin(botHeading);
+        double rotY = strafeInput * Math.sin(botHeading) + driveInput * Math.cos(botHeading);
 
         rotX *= 1.1; // counteract imperfect strafing
 

@@ -256,8 +256,8 @@ public class HardwareAndFunctions {
         driveDistance =  pos.getX(DistanceUnit.INCH) * (INVERT_DRIVE_ODOMETRY ? -1 : 1);   // direction forward/back
         strafeDistance = pos.getY(DistanceUnit.INCH) * (INVERT_STRAFE_ODOMETRY ? -1 : 1);   // direction left/right
 
-//KMV OLD        heading = getLiveHeading();
-        heading = pos.getHeading(AngleUnit.DEGREES);   //KMV NEW FROM TIM TRACY
+        heading = getLiveHeading();
+//        heading = pos.getHeading(AngleUnit.DEGREES);   //KMV NEW FROM TIM TRACY
         turnRate = getAngularVelocityOtos();
 
         if (showTelemetry) {
@@ -690,7 +690,6 @@ class ProportionalControl {
         double error = setPoint - input;
         double dV = cycleTime.seconds() * accelLimit;
         double output;
-        double minPower = 0.08;     //Minimum motor power threshold
 
         // normalize to +/- 180 if we are controlling heading
         if (circular) {
@@ -706,7 +705,6 @@ class ProportionalControl {
         } else {
             // calculate output power using gain and clip it to the limits
             output = (error * gain);
-            output += Math.signum(error) * minPower;   //NEW KMV
             output = Range.clip(output, -liveOutputLimit, liveOutputLimit);
 
             // Now limit rate of change of output (acceleration)
