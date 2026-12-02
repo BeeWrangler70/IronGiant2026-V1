@@ -49,9 +49,9 @@ public class HardwareAndFunctions {
 
     private final  double YAW_GAIN            = .022;   // WAS 0.018;
     private final  double YAW_ACCEL           = 18;     // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
-    private final  double YAW_TOLERANCE       = 2.0;     // WAS .25;
+    private final  double YAW_TOLERANCE       = 1.0;     // WAS .25;
     private final  double YAW_DEADBAND        = .5;      // WAS0.25;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
-    private final  double YAW_MAX_AUTO        = 1.0;     // "default" Maximum Yaw power limit during autonomous
+    private final  double YAW_MAX_AUTO        = .75;     // WAS 1.0  "default" Maximum Yaw power limit during autonomous
 
     // Dedicated Subsystems
     public Launcher launcherSubsystem = new Launcher();
