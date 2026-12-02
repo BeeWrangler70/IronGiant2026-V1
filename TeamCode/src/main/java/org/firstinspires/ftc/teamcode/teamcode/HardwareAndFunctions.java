@@ -42,14 +42,14 @@ public class HardwareAndFunctions {
     public final double DRIVE_MAX_AUTO      = 1;     // "default" Maximum Axial power limit during autonomous
 
     public final double STRAFE_GAIN		 = 0.04;	// WAS .06
-    public final double STRAFE_ACCEL		= 1.5;	 // WAS 10
+    public final double STRAFE_ACCEL		= 10;	 // WAS 10
     public final double STRAFE_TOLERANCE	= 2;        // WAS.5;
     public final double STRAFE_DEADBAND	 = 0.2;	 // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
     public final double STRAFE_MAX_AUTO	 = .6;	 // "default" Maximum Lateral power limit during autonomous
 
-    private final  double YAW_GAIN            = .036;   // WAS 0.018;
-    private final  double YAW_ACCEL           = 6.0;     // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
-    private final  double YAW_TOLERANCE       = 3.0;     // WAS .25;
+    private final  double YAW_GAIN            = .022;   // WAS 0.018;
+    private final  double YAW_ACCEL           = 18;     // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
+    private final  double YAW_TOLERANCE       = 2.0;     // WAS .25;
     private final  double YAW_DEADBAND        = .5;      // WAS0.25;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
     private final  double YAW_MAX_AUTO        = 1.0;     // "default" Maximum Yaw power limit during autonomous
 
@@ -256,7 +256,8 @@ public class HardwareAndFunctions {
         driveDistance =  pos.getX(DistanceUnit.INCH) * (INVERT_DRIVE_ODOMETRY ? -1 : 1);   // direction forward/back
         strafeDistance = pos.getY(DistanceUnit.INCH) * (INVERT_STRAFE_ODOMETRY ? -1 : 1);   // direction left/right
 
-        heading = getLiveHeading();
+//KMV OLD        heading = getLiveHeading();
+        heading = pos.getHeading(AngleUnit.DEGREES);   //KMV NEW FROM TIM TRACY
         turnRate = getAngularVelocityOtos();
 
         if (showTelemetry) {
@@ -689,6 +690,7 @@ class ProportionalControl {
         double error = setPoint - input;
         double dV = cycleTime.seconds() * accelLimit;
         double output;
+        double minPower = 0.08;     //Minimum motor power threshold
 
         // normalize to +/- 180 if we are controlling heading
         if (circular) {
@@ -704,6 +706,7 @@ class ProportionalControl {
         } else {
             // calculate output power using gain and clip it to the limits
             output = (error * gain);
+            output += Math.signum(error) * minPower;   //NEW KMV
             output = Range.clip(output, -liveOutputLimit, liveOutputLimit);
 
             // Now limit rate of change of output (acceleration)
