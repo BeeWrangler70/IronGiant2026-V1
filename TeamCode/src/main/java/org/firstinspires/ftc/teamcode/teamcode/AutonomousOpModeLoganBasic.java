@@ -2,33 +2,14 @@ package org.firstinspires.ftc.teamcode.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
  * and HardwareAndFunctions / Proportional Controllers for precise movement.
- * <p>
- * Sequence:
- * <ul>
- *   <li>Turn on launcher flywheel (wait 1 sec)</li>
- *   <li>Turn on launcher feeder for 2 seconds, then stop</li>
- *   <li>Drive forward 3 inches</li>
- *   <li>Strafe left 10 inches</li>
- *   <li>Turn 90 degrees left</li>
- *   <li>Turn on intake and drive forward 2 inches</li>
- *   <li>Turn 180 degrees to the right</li>
- *   <li>Stop</li>
- * </ul>
  */
 @Disabled
 @Autonomous(name = "Logan Basic Autonomous", group = "Autonomous")
-public class AutonomousOpModeLoganBasic extends OpMode {
-
-    private HardwareAndFunctions robot;
-    private Launcher launcher;
-    private final ElapsedTime stateTimer = new ElapsedTime();
-    private final ElapsedTime holdTimer = new ElapsedTime();
+public class AutonomousOpModeLoganBasic extends BaseAutoOpMode {
 
     private enum AutoState {
         SPIN_UP_LAUNCHER,
@@ -50,29 +31,13 @@ public class AutonomousOpModeLoganBasic extends OpMode {
         STRAFE_LEFT_8,
         DRIVE_FORWARD_9,
         STRAFE_LEFT_7
-
-
     }
 
     private AutoState currentState = AutoState.SPIN_UP_LAUNCHER;
 
     @Override
-    public void init() {
-        robot = new HardwareAndFunctions(this);
-        telemetry.addData("Status", "Initializing Iterative Autonomous...");
-        telemetry.update();
-
-        robot.initialize(true);
-        launcher = robot.launcherSubsystem;
-
-        telemetry.addData("Status", "Ready! Waiting for Start.");
-        telemetry.update();
-    }
-
-    @Override
     public void start() {
-        stateTimer.reset();
-        holdTimer.reset();
+        super.start();
         currentState = AutoState.SPIN_UP_LAUNCHER;
     }
 
@@ -90,7 +55,7 @@ public class AutonomousOpModeLoganBasic extends OpMode {
                 break;
 
             case WAIT_FOR_SPIN_UP:
-                if (stateTimer.seconds() >=2.5) //perfect amount of time for 1st shot
+                if (stateTimer.seconds() >= 2.5) // perfect amount of time for 1st shot
                 {
                     currentState = AutoState.START_FEEDER;
                 }
@@ -116,36 +81,36 @@ public class AutonomousOpModeLoganBasic extends OpMode {
 
             case TURN_90_LEFT:
                 robot.turnTo(-90, 0.8, 0.25);
-                robot.toggleIntake();   //WE TURNNED ON THE INTAKE
+                robot.toggleIntake();   // WE TURNED ON THE INTAKE
                 currentState = AutoState.STRAFE_LEFT_2;
                 break;
             case STRAFE_LEFT_2:
-                robot.strafe(2,0.90, 0.15);
+                robot.strafe(2, 0.90, 0.15);
                 currentState = AutoState.DRIVE_FORWARD_24;
                 break;
 
             case DRIVE_FORWARD_24:
-                robot.drive(24,0.9,0.25);
-                currentState = AutoState.DRIVE_FORWARD_1FT_6INCHES;;
+                robot.drive(24, 0.9, 0.25);
+                currentState = AutoState.DRIVE_FORWARD_1FT_6INCHES;
                 break;
 
-            case DRIVE_FORWARD_1FT_6INCHES:_6:
-                robot.drive(18,.2,.25);  // drive forward 3 inches with 80% power
+            case DRIVE_FORWARD_1FT_6INCHES:
+                robot.drive(18, .2, .25);  // drive forward 3 inches with 80% power
                 currentState = AutoState.DRIVE_BACK_1;
                 break;
 
             case DRIVE_BACK_1:
-                robot.drive( -12, 0.90,0.15); // Strafe left 10 inches
+                robot.drive(-12, 0.90, 0.15); // Strafe left 10 inches
                 currentState = AutoState.STRAFE_LEFT_7;
                 break;
-                case STRAFE_LEFT_7:
-                    robot.strafe( -84, 0.90,0.15); // Strafe left 10 inches
-                    currentState = AutoState.DRIVE_FORWARD_9;
-                    break;
-                    case DRIVE_FORWARD_9:
-                        robot.drive( 9, 0.90,0.15); // Strafe left 10 inches
-                       currentState = AutoState.DONE;
-                       break;
+            case STRAFE_LEFT_7:
+                robot.strafe(-84, 0.90, 0.15); // Strafe left 10 inches
+                currentState = AutoState.DRIVE_FORWARD_9;
+                break;
+            case DRIVE_FORWARD_9:
+                robot.drive(9, 0.90, 0.15); // Strafe left 10 inches
+                currentState = AutoState.DONE;
+                break;
 
             case DONE:
                 robot.stopIntake();
@@ -159,12 +124,5 @@ public class AutonomousOpModeLoganBasic extends OpMode {
         telemetry.addData("Position (X, Y)", "%.2f, %.2f", robot.driveDistance, robot.strafeDistance);
         telemetry.addData("Heading", "%.1f", robot.heading);
         telemetry.update();
-    }
-
-    @Override
-    public void stop() {
-        robot.stopIntake();
-        robot.stopLauncher();
-        robot.stopRobot();
     }
 }

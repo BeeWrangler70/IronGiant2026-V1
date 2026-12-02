@@ -1,11 +1,6 @@
 package org.firstinspires.ftc.teamcode.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.teamcode.teamcode.HardwareAndFunctions;
-import org.firstinspires.ftc.teamcode.teamcode.Launcher;
 
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
@@ -19,13 +14,9 @@ import org.firstinspires.ftc.teamcode.teamcode.Launcher;
  *   <li>Drive and strafe movements</li>
  * </ul>
  */
-@Autonomous(name = "Autonomous 2", group = "Autonomous",preselectTeleOp = "Robot Centric")
-public class Autonomous2OpMode extends OpMode {
+@Autonomous(name = "Autonomous 2", group = "Autonomous", preselectTeleOp = "Robot Centric")
+public class Autonomous2OpMode extends BaseAutoOpMode {
 
-    private HardwareAndFunctions robot;
-    private Launcher launcher;
-    private final ElapsedTime stateTimer = new ElapsedTime();
-    private final ElapsedTime holdTimer = new ElapsedTime();
     private int ballsShot = 0;
 
     private final double WAIT_FOR_SPIN_UP_TIME = 2;
@@ -46,25 +37,8 @@ public class Autonomous2OpMode extends OpMode {
     private AutoState currentState = AutoState.SPIN_UP_LAUNCHER;
 
     @Override
-    public void init() {
-        robot = new HardwareAndFunctions(this);
-        telemetry.addData("Status", "Initializing Iterative Autonomous...");
-        telemetry.update();
-
-        robot.initialize(true);
-        launcher = robot.launcherSubsystem;
-
-        robot.imu.resetYaw();
-        robot.odo.recalibrateIMU();  //Only call this for Autonomous one time
-
-        telemetry.addData("Status", "Ready! Waiting for Start.");
-        telemetry.update();
-    }
-
-    @Override
     public void start() {
-        stateTimer.reset();
-        holdTimer.reset();
+        super.start();
         ballsShot = 0;
         currentState = AutoState.SPIN_UP_LAUNCHER;
     }
@@ -117,20 +91,9 @@ public class Autonomous2OpMode extends OpMode {
                 break;
 
             case PARK:
-                /**
-
-                YOU NOW MOVED THE ROBOT TO THE OTHER SIDE OF THE FIELD ASSUMING YOUR ALLIANCE PARTNER
-                SCORED ALL 4 BALLS AND THE HIVE TIPPED
-
-                CHANGE THE CODE BELOW TO PARK AFTER SHOOTING
-
-                */
-
-
                 robot.drive(-9,.8,.25);            // drive backwards to leave the wall
                 robot.turnTo( 6, 0.60,0.15);      // Strafe in the direction of our colors flower
                 robot.strafe(44,.6,.25);            // drive robot backwards towards parking spot
-                      // Strafe into the parking spot
                 currentState = AutoState.DONE;
                 break;
 
@@ -143,12 +106,5 @@ public class Autonomous2OpMode extends OpMode {
 
         // Telemetry status update
         robot.sendTelemetry(currentState, ballsShot);
-    }
-
-    @Override
-    public void stop() {
-        robot.stopIntake();
-        robot.stopLauncher();
-        robot.stopRobot();
     }
 }

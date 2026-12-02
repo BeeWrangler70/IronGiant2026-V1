@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
@@ -16,13 +14,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   <li>Drive and strafe movements</li>
  * </ul>
  */
-@Autonomous(name = "Autonomous 3", group = "Autonomous",preselectTeleOp = "Robot Centric")
-public class Autonomous3OpMode extends OpMode {
+@Autonomous(name = "Autonomous 3", group = "Autonomous", preselectTeleOp = "Robot Centric")
+public class Autonomous3OpMode extends BaseAutoOpMode {
 
-    private HardwareAndFunctions robot;
-    private Launcher launcher;
-    private final ElapsedTime stateTimer = new ElapsedTime();
-    private final ElapsedTime holdTimer = new ElapsedTime();
     private int ballsShot = 0;
 
     private final double WAIT_FOR_SPIN_UP_TIME = 1.5;
@@ -43,25 +37,8 @@ public class Autonomous3OpMode extends OpMode {
     private AutoState currentState = AutoState.SPIN_UP_LAUNCHER;
 
     @Override
-    public void init() {
-        robot = new HardwareAndFunctions(this);
-        telemetry.addData("Status", "Initializing Iterative Autonomous...");
-        telemetry.update();
-
-        robot.initialize(true);
-        launcher = robot.launcherSubsystem;
-
-        robot.imu.resetYaw();
-        robot.odo.recalibrateIMU();  //Only call this for Autonomous one time
-
-        telemetry.addData("Status", "Ready! Waiting for Start.");
-        telemetry.update();
-    }
-
-    @Override
     public void start() {
-        stateTimer.reset();
-        holdTimer.reset();
+        super.start();
         ballsShot = 0;
         currentState = AutoState.PARK;
     }
@@ -114,19 +91,7 @@ public class Autonomous3OpMode extends OpMode {
                 break;
 
             case PARK:
-                /**
-
-                OUR PARTNER IS AMAZING SO ALL WE NEED TO DO IS PARK
-
-                WHAT ELSE BESIDES THIS CODE BELOW SHOULD CHANGE?
-
-                HINT:  WE DON'T WANT TO SHOOT AND WE WANT TO KEEP THE BALLS WE HAVE
-
-                */
-
-
                 robot.drive(3,.7,.25);            // drive backwards to leave the wall
-
                 currentState = AutoState.DONE;
                 break;
 
@@ -139,12 +104,5 @@ public class Autonomous3OpMode extends OpMode {
 
         // Telemetry status update
         robot.sendTelemetry(currentState, ballsShot);
-    }
-
-    @Override
-    public void stop() {
-        robot.stopIntake();
-        robot.stopLauncher();
-        robot.stopRobot();
     }
 }

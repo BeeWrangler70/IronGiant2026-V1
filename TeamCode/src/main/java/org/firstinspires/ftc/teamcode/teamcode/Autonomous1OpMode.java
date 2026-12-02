@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
@@ -16,13 +14,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   <li>Drive and strafe movements</li>
  * </ul>
  */
-@Autonomous(name = "Autonomous 1", group = "Autonomous",preselectTeleOp = "Robot Centric")
-public class Autonomous1OpMode extends OpMode {
+@Autonomous(name = "Autonomous 1", group = "Autonomous", preselectTeleOp = "Robot Centric")
+public class Autonomous1OpMode extends BaseAutoOpMode {
 
-    private HardwareAndFunctions robot;
-    private Launcher launcher;
-    private final ElapsedTime stateTimer = new ElapsedTime();
-    private final ElapsedTime holdTimer = new ElapsedTime();
     private int ballsShot = 0;
 
     private final double WAIT_FOR_SPIN_UP_TIME = 2;
@@ -43,25 +37,8 @@ public class Autonomous1OpMode extends OpMode {
     private AutoState currentState = AutoState.SPIN_UP_LAUNCHER;
 
     @Override
-    public void init() {
-        robot = new HardwareAndFunctions(this);
-        telemetry.addData("Status", "Initializing Iterative Autonomous...");
-        telemetry.update();
-
-        robot.initialize(true);
-        launcher = robot.launcherSubsystem;
-
-        robot.imu.resetYaw();
-        robot.odo.recalibrateIMU();  //Only call this for Autonomous one time
-
-        telemetry.addData("Status", "Ready! Waiting for Start.");
-        telemetry.update();
-    }
-
-    @Override
     public void start() {
-        stateTimer.reset();
-        holdTimer.reset();
+        super.start();
         ballsShot = 0;
         currentState = AutoState.SPIN_UP_LAUNCHER;
     }
@@ -114,31 +91,9 @@ public class Autonomous1OpMode extends OpMode {
                 break;
 
             case PARK:
-                /**
-
-                TEAM YOU HAVE TWO OPTIONS TO CONSIDER FOR FIXING THIS CODE
-
-                OPTION 1.
-                    DRIVE ROBOT IN THE FORWARD DIRECTION 2 INCHES TO FORCE ROBOT STRAIGHT
-                    THEN CONTINUE WITH THE REST OF THE CODE YOU HAVE
-
-                    THIS MAY NOT WORK THOUGH.  THE ROBOT IS EXPECTING TO DRIVE THAT DISTANCE
-                    TO A SPECIFIC TARGET.  SO IT MAY JUST KEEP TRYING TO DRIVE THROUGH THE WALL.
-                    IF THIS HAPPENS THE LOOK AT OPTION 2
-
-                OPTION 2.
-                    STRAFE TO THE LEFT THE SAME 24
-                    USE THE robot.TurnTo COMMAND TO TURN THE ROBOT 15 DEGREES THE DRIVE STRAIGHT
-                    TOWARDS THE PARKING SPOT AND ELIMINATE THE LAST STRAFE
-                */
-
-
-                         // drive backwards to leave the wall
                 robot.strafe( -24, 0.60,0.15);      // Strafe in the direction of our colors flower
                 robot.turnTo( 17, 0.50, 0.15);
-                robot.drive(-81,.5,.27);
-                // drive robot backwards towards parking spot
-                      // Strafe into the parking spot
+                robot.drive(-81,.5,.27);  // drive robot backwards towards parking spot
                 currentState = AutoState.DONE;
                 break;
 
@@ -151,12 +106,5 @@ public class Autonomous1OpMode extends OpMode {
 
         // Telemetry status update
         robot.sendTelemetry(currentState, ballsShot);
-    }
-
-    @Override
-    public void stop() {
-        robot.stopIntake();
-        robot.stopLauncher();
-        robot.stopRobot();
     }
 }
