@@ -37,20 +37,20 @@ public class HardwareAndFunctions {
     private final boolean INVERT_STRAFE_ODOMETRY = false;       //  When strafing to the LEFT, the odometry value MUST increase.  If it does not, flip the value of this constant.
     public final double DRIVE_GAIN          = .06;    // Strength of axial position control
     public final double DRIVE_ACCEL         = 10;     // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
-    public final double DRIVE_TOLERANCE     = .5;     // Controller is "inPosition" if position error is < +/- this amount
-    public final double DRIVE_DEADBAND      = 0.4;     // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
+    public final double DRIVE_TOLERANCE     = 1.5;     // WAS .5
+    public final double DRIVE_DEADBAND      = 0.5;     // WAS .4
     public final double DRIVE_MAX_AUTO      = 1;     // "default" Maximum Axial power limit during autonomous
 
-    public final double STRAFE_GAIN		 = 0.06;	// Strength of lateral position control
-    public final double STRAFE_ACCEL		= 10;	 // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
-    public final double STRAFE_TOLERANCE	= .5;	 // Controller is "inPosition" if position error is < +/- this amount
+    public final double STRAFE_GAIN		 = 0.04;	// WAS .06
+    public final double STRAFE_ACCEL		= 1.5;	 // WAS 10
+    public final double STRAFE_TOLERANCE	= 2;        // WAS.5;
     public final double STRAFE_DEADBAND	 = 0.2;	 // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
     public final double STRAFE_MAX_AUTO	 = .6;	 // "default" Maximum Lateral power limit during autonomous
 
-    private final  double YAW_GAIN            = 0.018;    // Strength of Yaw position control
+    private final  double YAW_GAIN            = .036;   // WAS 0.018;
     private final  double YAW_ACCEL           = 6.0;     // Acceleration limit.  Percent Power change per second.  1.0 = 0-100% power in 1 sec.
-    private final  double YAW_TOLERANCE       = .25;     // Controller is "inPosition" if position error is < +/- this amount
-    private final  double YAW_DEADBAND        = 0.25;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
+    private final  double YAW_TOLERANCE       = 3.0;     // WAS .25;
+    private final  double YAW_DEADBAND        = .5;      // WAS0.25;    // Error less than this causes zero output.  Must be smaller than DRIVE_TOLERANCE
     private final  double YAW_MAX_AUTO        = 1.0;     // "default" Maximum Yaw power limit during autonomous
 
     // Dedicated Subsystems

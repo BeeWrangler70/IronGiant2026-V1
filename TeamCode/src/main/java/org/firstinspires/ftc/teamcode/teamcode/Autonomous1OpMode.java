@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-// maybe add button for auto angle 1220
+
 /**
  * Autonomous OpMode (Iterative OpMode) using a non-blocking state machine
  * and HardwareAndFunctions / Proportional Controllers for precise movement.
