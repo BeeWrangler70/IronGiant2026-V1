@@ -24,10 +24,10 @@ public class Launcher {
     // Target Velocities in Encoder Ticks per Second
     public static double LAUNCHER_TARGET_VELOCITY = 1190;  //was 1280
     public static double LAUNCHER_STEP_UP_DOWN_VELOCITY = 10;  //Used to fine tune velocity
-    public static double pGain = 15.0;  //how quickly the motor will keep the speed between shots
+    public static double pGain = 200.0;  //how quickly the motor will keep the speed between shots
     public static double iGain = 0.0;
     public static double dGain = 0.0;
-    public static double fGain = 13.6;  //forward gain on motor needed to get target velocity close to what we set
+    public static double fGain = 12.6;  //forward gain on motor needed to get target velocity close to what we set
     public double launcherTargetVelocity = LAUNCHER_TARGET_VELOCITY;
 
     // Hardware Interface Objects
