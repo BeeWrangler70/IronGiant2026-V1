@@ -19,7 +19,7 @@ public class Autonomous2OpMode extends BaseAutoOpMode {
 
     private int ballsShot = 0;
 
-    private final double WAIT_FOR_SPIN_UP_TIME = 15;
+    private final double WAIT_FOR_SPIN_UP_TIME = 6;
     private final int BALLS_TO_SHOOT = 6;
 
     private final double WAIT_BETWEEN_SHOTS_TIME = 1;
