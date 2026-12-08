@@ -122,22 +122,6 @@ public class TeleOp extends OpMode {
             launcherActive = !launcherActive;
         }
 
-        /**
-
-        KEVIN CREATED THIS CODE FOR LOGAN
-
-        THE IDEA
-
-        The trigger buttons work differently.  They use values to define how much pressure is applied
-        to the trigger instead of pressed and released.
-
-        First we check if it was pressed, by checking for a number.  If there is a value it's true
-
-        Then if it's true we know we want to eject a ball.
-
-        We set the launcher to an eject speed then we eject the one ball.
-
-
         // --- Eject Control (Operator Left Trigger) ---
         boolean isEjecting = operator.getLeftTrigger() >= 0.25;
 
@@ -152,7 +136,7 @@ public class TeleOp extends OpMode {
         } else {
             launcher.stopLauncher();
         }
-        */
+
 
         // 2. Toggle Launcher Feeder Continuous ON / OFF with 'B' Button single press
         /*

@@ -6,30 +6,30 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 /**
  * Subsystem class responsible for managing the Flower Picker servo mechanism.
- * Toggles between pickerDownAngle (default 30°) and pickerUpAngle (default 145°) upon button press.
- * Starts at the up position (145°) when TeleOp initializes/starts.
+ * Toggles between pickerDownAngle (default 30°) and pickerUpAngle (default 138°) upon button press.
+ * Starts at the down position (30°) when initialized/started.
  */
 @Config
 public class FlowerPicker {
 
     // Configurable via FTC Dashboard (0 to 180 degrees)
-    public static double pickerUpAngle = 145.0;
+    public static double pickerUpAngle = 138.0;
     public static double pickerDownAngle = 30.0;
 
     public Servo pickerServo;
 
-    private boolean isUp = true;
+    private boolean isUp = false;
 
     /**
      * Initializes the flower picker servo using the hardware map.
-     * Sets initial position to the target up position as requested.
+     * Sets initial position to the target down position (30°) as requested.
      *
      * @param hardwareMap FTC OpMode hardwareMap instance.
      */
     public void init(HardwareMap hardwareMap) {
         pickerServo = hardwareMap.get(Servo.class, "flower_picker");
         pickerServo.setDirection(Servo.Direction.FORWARD);
-        toUp();
+        toDown();
     }
 
     /**
