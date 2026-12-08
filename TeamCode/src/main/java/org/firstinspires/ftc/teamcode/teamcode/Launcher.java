@@ -23,6 +23,7 @@ public class Launcher {
 
     // Target Velocities in Encoder Ticks per Second
     public static double LAUNCHER_TARGET_VELOCITY = 1190;  //was 1280
+    public static double EJECT_VELOCITY = 600;              // Velocity for ejecting balls
     public static double LAUNCHER_STEP_UP_DOWN_VELOCITY = 10;  //Used to fine tune velocity
     public static double pGain = 200.0;  //how quickly the motor will keep the speed between shots
     public static double iGain = 0.0;
