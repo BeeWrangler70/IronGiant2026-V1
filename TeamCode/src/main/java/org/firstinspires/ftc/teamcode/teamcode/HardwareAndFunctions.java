@@ -14,7 +14,9 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -56,6 +58,7 @@ public class HardwareAndFunctions {
     // Dedicated Subsystems
     public Launcher launcherSubsystem = new Launcher();
     public Intake intakeSubsystem = new Intake();
+    public FlowerPicker flowerPickerSubsystem = new FlowerPicker();
 
     // Public Members
     public double driveDistance     = 0; // scaled axial distance (+ = forward)
@@ -149,6 +152,7 @@ public class HardwareAndFunctions {
         // Initialize the dedicated Launcher & Intake Subsystem
         launcherSubsystem.init(myOpMode.hardwareMap);
         intakeSubsystem.init(myOpMode.hardwareMap);
+        flowerPickerSubsystem.init(myOpMode.hardwareMap);
 
         // Initialize the hardware variables. Note that the strings used to 'get' each
         // motor/device must match the names assigned during the robot configuration.
@@ -587,6 +591,20 @@ public class HardwareAndFunctions {
 
     public void reverseIntake() {
         intakeSubsystem.reverse();
+    }
+
+    // --- Flower Picker Subsystem Methods ---
+
+    public void toggleFlowerPicker() {
+        flowerPickerSubsystem.toggle();
+    }
+
+    public void setFlowerPickerTo0() {
+        flowerPickerSubsystem.to0();
+    }
+
+    public void setFlowerPickerTo160() {
+        flowerPickerSubsystem.to160();
     }
 
     // --- Battery Voltage ---

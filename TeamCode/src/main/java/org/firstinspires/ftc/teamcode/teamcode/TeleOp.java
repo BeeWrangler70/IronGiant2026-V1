@@ -20,6 +20,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
  *   <li>A Button: Toggle Launcher Flywheel ON / OFF</li>
  *   <li>B Button: Toggle Launcher Feeder Continuous ON / OFF</li>
  *   <li>X Button: Toggle Intake and Sweepers ON / OFF</li>
+ *   <li>Y Button: Toggle Flower Picker between 0 and 160 (Starts at 160)</li>
  *   <li>Right Bumper: Spin Launcher Feeder a Quarter Turn Forward (~90°)</li>
  *   <li>Left Bumper: Spin Launcher Feeder a Quarter Turn Backwards (~90°)</li>
  * </ul>
@@ -136,6 +137,11 @@ public class TeleOp extends OpMode {
         // 5. Spin launcher feeder a quarter turn backwards with Left Bumper single press
         if (operator.leftBumperOnce()) {
             robot.feedQuarterTurnBackwards();
+        }
+
+        // 6. Toggle Flower Picker between 0 and 160 with Y Button single press
+        if (operator.yOnce()) {
+            robot.toggleFlowerPicker();
         }
 
         // 5. Adjust Launcher Target Velocity with D-Pad Up / Down (by +/- speed step)
