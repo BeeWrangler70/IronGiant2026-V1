@@ -117,9 +117,11 @@ public class TeleOp extends OpMode {
         // ==========================================
 
         // 1. Toggle Launcher Flywheel ON / OFF with 'A' Button single press
-        // 1. Toggle Launcher Flywheel ON / OFF with 'A' Button single press
         if (operator.aOnce()) {
             launcherActive = !launcherActive;
+            if (launcherActive && launcher.launcherTargetVelocity <= 0) {
+                launcher.launcherTargetVelocity = Launcher.LAUNCHER_TARGET_VELOCITY;
+            }
         }
 
         // --- Eject Control (Operator Left Trigger) ---
