@@ -23,7 +23,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
  *   <li>Y Button: Toggle Flower Picker between 0 and 160 (Starts at 160)</li>
  *   <li>Right Bumper: Spin Launcher Feeder a Quarter Turn Forward (~90°)</li>
  *   <li>Left Bumper: Spin Launcher Feeder a Quarter Turn Backwards (~90°)</li>
- *   <li>Left Trigger: Hold to Eject Ball (Drops launcher velocity to 600 and feeds 1 quarter turn)</li>
  * </ul>
  */
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "Robot Centric")
@@ -119,35 +118,12 @@ public class TeleOp extends OpMode {
         // 1. Toggle Launcher Flywheel ON / OFF with 'A' Button single press
         if (operator.aOnce()) {
             launcherActive = !launcherActive;
-            if (launcherActive && launcher.launcherTargetVelocity <= 0) {
-                launcher.launcherTargetVelocity = Launcher.LAUNCHER_TARGET_VELOCITY;
+            if (launcherActive) {
+                launcher.setLauncherVelocity(Launcher.LAUNCHER_TARGET_VELOCITY);
+            } else {
+                launcher.stopLauncher();
             }
         }
-
-        // --- Eject Control (Operator Left Trigger) ---
-        boolean isEjecting = operator.getLeftTrigger() >= 0.25;
-
-        // Apply target velocity first, then execute feed quarter turn if ejecting
-        if (isEjecting) {
-            launcher.setLauncherVelocity(Launcher.EJECT_VELOCITY);
-            if (operator.leftTriggerOnce()) {
-                robot.feedQuarterTurn();
-            }
-        } else if (launcherActive) {
-            launcher.setLauncherVelocity(launcher.launcherTargetVelocity);
-        } else {
-            launcher.stopLauncher();
-        }
-
-
-        // 2. Toggle Launcher Feeder Continuous ON / OFF with 'B' Button single press
-        /*
-        TURNING THIS FUNCTION OFF FOR NOW UNTIL WE GET DONE WITH SCRIMMAGE
-        WE WILL COME BACK AND TRY TO FIX THIS IN OUR lAUNCHER TESTOP PROGRAM
-         */
-//        if (operator.bOnce()) {
-//            launcher.toggleFeeder();
-//        }
 
         // 4. Spin launcher feeder a quarter turn forward with Right Bumper single press
         if (operator.rightBumperOnce()) {
@@ -159,7 +135,7 @@ public class TeleOp extends OpMode {
             robot.feedQuarterTurnBackwards();
         }
 
-        // 6. Toggle Flower Picker between 0 and 160 with Y Button single press
+        // 6. Toggle Flower Picker
         if (operator.yOnce()) {
             robot.toggleFlowerPicker();
         }
@@ -167,8 +143,14 @@ public class TeleOp extends OpMode {
         // 5. Adjust Launcher Target Velocity with D-Pad Up / Down (by +/- speed step)
         if (operator.dpadUpOnce()) {
             launcher.launcherTargetVelocity += LAUNCHER_STEP_UP_DOWN_VELOCITY;
+            if (launcherActive) {
+                launcher.setLauncherVelocity(launcher.launcherTargetVelocity);
+            }
         } else if (operator.dpadDownOnce()) {
             launcher.launcherTargetVelocity = Math.max(0, launcher.launcherTargetVelocity - LAUNCHER_STEP_UP_DOWN_VELOCITY);
+            if (launcherActive) {
+                launcher.setLauncherVelocity(launcher.launcherTargetVelocity);
+            }
         }
 
         // ==========================================
