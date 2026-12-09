@@ -34,6 +34,9 @@ public class Autonomous4OpMode extends BaseAutoOpMode {
         FLOWER,
         DONE,
         PARK,
+        SHOOT_BALL2,
+        WAIT_BETWEEN_SHOTS2,
+        STOP_LAUNCHER2
     }
     private AutoState currentState = AutoState.SPIN_UP_LAUNCHER;
 
@@ -94,7 +97,39 @@ public class Autonomous4OpMode extends BaseAutoOpMode {
             case FLOWER:
                 robot.strafe( -24, 0.60,0.15);      // Strafe in the direction of our colors flower
                 robot.turnTo( 17, 0.50, 0.15);
-                robot.drive(-81,.5,.27);  // drive robot backwards towards parking spot
+                robot.toggleFlowerPicker();
+                robot.drive(-1.5,0.4,0.15);
+                robot.drive(1.5,0.4,0.15 );
+                if (stateTimer.seconds() >= 1);
+                robot.drive(-1.5,0.4,0.15);
+                robot.drive(1.5,0.4,0.15 );
+                robot.toggleFlowerPicker();
+                robot.turnTo(-17,0.5,0.15);
+                robot.strafe(24,0.60,0.15);
+                //robot.drive(-81,.5,.27);  // drive robot backwards towards parking spot
+                currentState = AutoState.SHOOT_BALL2;
+                break;
+
+            case SHOOT_BALL2:
+                if (ballsShot < BALLS_TO_SHOOT) {
+                    robot.feedQuarterTurn();
+                    ballsShot++;
+                    stateTimer.reset();
+                    currentState = AutoState.WAIT_BETWEEN_SHOTS2;
+                } else {
+                    currentState = AutoState.STOP_LAUNCHER2;
+                }
+                break;
+
+            case WAIT_BETWEEN_SHOTS2:
+                if (stateTimer.seconds() >= WAIT_BETWEEN_SHOTS_TIME) {
+                    currentState = AutoState.SHOOT_BALL;
+                }
+                break;
+
+            case STOP_LAUNCHER2:
+                robot.stopFeeder();
+                robot.stopLauncher();
                 currentState = AutoState.PARK;
                 break;
 
