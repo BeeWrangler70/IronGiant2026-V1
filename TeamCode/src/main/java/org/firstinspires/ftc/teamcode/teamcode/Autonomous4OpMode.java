@@ -89,6 +89,7 @@ public class Autonomous4OpMode extends BaseAutoOpMode {
                 break;
 
             case STOP_LAUNCHER:
+
                 robot.stopFeeder();
                 robot.stopLauncher();
                 currentState = AutoState.FLOWER;
