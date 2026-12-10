@@ -77,6 +77,9 @@ public class TeleOp extends OpMode {
         if (launcher != null) {
             launcher.setLauncherVelocity(Launcher.LAUNCHER_TARGET_VELOCITY);
         }
+        if (robot != null) {
+            robot.setFlowerPickerTo0();
+        }
     }
 
     @Override

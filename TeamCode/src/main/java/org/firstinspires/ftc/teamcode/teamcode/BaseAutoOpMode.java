@@ -36,6 +36,9 @@ public abstract class BaseAutoOpMode extends OpMode {
     public void start() {
         stateTimer.reset();
         holdTimer.reset();
+        if (robot != null && robot.flowerPickerSubsystem != null) {
+            robot.setFlowerPickerTo0();
+        }
     }
 
     @Override

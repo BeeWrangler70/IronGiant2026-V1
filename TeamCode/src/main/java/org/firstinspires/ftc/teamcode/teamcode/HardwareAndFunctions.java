@@ -652,6 +652,7 @@ public class HardwareAndFunctions {
 
 
         myOpMode.telemetry.addData("--- Operator (Gamepad 2) ---", "");
+        myOpMode.telemetry.addData("Flower Picker", flowerPickerSubsystem.getStatusString());
 //        myOpMode.telemetry.addData("Launcher Status", launcherSubsystem.launcherTargetVelocity > 0 ? "RUNNING" : "STOPPED");
 //        myOpMode.telemetry.addData("Feeder Status", launcherSubsystem.isFeederActive() ? "RUNNING" : "STOPPED");
 //        myOpMode.telemetry.addData("Intake Status", intakeSubsystem.isIntakeActive() ? "RUNNING" : "STOPPED");
