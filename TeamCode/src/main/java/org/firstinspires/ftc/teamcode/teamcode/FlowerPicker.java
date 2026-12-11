@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class FlowerPicker {
 
     // Configurable via FTC Dashboard (0 to 180 degrees)
-    public static double pickerUpAngle = 138.0;
+    public static double pickerUpAngle = 136.0;
     public static double pickerDownAngle = 30.0;
 
     public Servo pickerServo;

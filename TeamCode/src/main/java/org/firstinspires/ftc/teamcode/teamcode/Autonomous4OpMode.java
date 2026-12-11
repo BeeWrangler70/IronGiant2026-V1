@@ -98,16 +98,25 @@ public class Autonomous4OpMode extends BaseAutoOpMode {
             case FLOWER:
                 robot.strafe( -24, 0.60,0.15);      // Strafe in the direction of our colors flower
                 robot.turnTo( 17, 0.50, 0.15);
+                robot.drive(-30, 0.50, 0.15);
+                robot.turnTo(-90, 0.50, 0.15);
+                robot.drive(-2,0.50,0.15);
+                robot.toggleIntake();
+
                 robot.toggleFlowerPicker();
-                robot.drive(-1.5,0.4,0.15);
-                robot.drive(1.5,0.4,0.15 );
+                if (stateTimer.seconds() >= 2);
+                robot.drive(18,0.4,0.15);
+                robot.turnTo(5,0.40,0.15);
                 if (stateTimer.seconds() >= 1);
                 robot.drive(-1.5,0.4,0.15);
                 robot.drive(1.5,0.4,0.15 );
+                robot.drive(-1.5,0.4,0.15);
                 robot.toggleFlowerPicker();
-                robot.turnTo(-17,0.5,0.15);
-                robot.strafe(24,0.60,0.15);
-                //robot.drive(-81,.5,.27);  // drive robot backwards towards parking spot
+                robot.toggleIntake();
+                robot.turnTo(90, 0.50, 0.15);
+                robot.drive(-30,0.6,0.15);
+                robot.turnTo(-17, 0.50, 0.15);
+                robot.strafe( 24, 0.60,0.15);
                 currentState = AutoState.SHOOT_BALL2;
                 break;
 

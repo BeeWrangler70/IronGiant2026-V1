@@ -8,6 +8,11 @@ buildscript {
     repositories {
         mavenCentral()
         google()
+        maven { url 'https://jitpack.io' }
+        maven {
+            url 'http://maven.brott.dev'
+            allowInsecureProtocol = true
+        }
     }
 }
 
