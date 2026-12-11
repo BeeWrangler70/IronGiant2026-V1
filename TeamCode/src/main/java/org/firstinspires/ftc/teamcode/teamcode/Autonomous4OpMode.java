@@ -96,52 +96,22 @@ public class Autonomous4OpMode extends BaseAutoOpMode {
                 break;
 
             case FLOWER:
-                robot.strafe( -24, 0.60,0.15);      // Strafe in the direction of our colors flower
+                robot.strafe( -13, 0.60,0.15);      // Strafe in the direction of our colors flower
                 robot.turnTo( 17, 0.50, 0.15);
-                robot.drive(-30, 0.50, 0.15);
-                robot.turnTo(-90, 0.50, 0.15);
-                robot.drive(-2,0.50,0.15);
+                robot.drive(-38, 0.50, 0.15);
+                robot.turnTo(-84, 0.50, 0.15);
                 robot.toggleIntake();
 
                 robot.toggleFlowerPicker();
-                if (stateTimer.seconds() >= 2);
-                robot.drive(18,0.4,0.15);
-                robot.turnTo(5,0.40,0.15);
-                if (stateTimer.seconds() >= 1);
-                robot.drive(-1.5,0.4,0.15);
-                robot.drive(1.5,0.4,0.15 );
-                robot.drive(-1.5,0.4,0.15);
+                robot.drive(18,0.6,0.15);
+                robot.drive(-5,0.8,0.15);
+                robot.drive(6,0.8,0.15 );
+                robot.drive(-5,0.8,0.15);
+                robot.drive(6,0.8,0.15 );
+                robot.drive(-10,0.8,0.15);
                 robot.toggleFlowerPicker();
-                robot.toggleIntake();
-                //robot.turnTo(90, 0.50, 0.15);
-                //robot.drive(-30,0.6,0.15);
-                //robot.turnTo(-17, 0.50, 0.15);
-                //robot.strafe( 24, 0.60,0.15);//
-                //currentState = AutoState.SHOOT_BALL2;
-                //break;
-
-           // case SHOOT_BALL2:
-            //   if (ballsShot < BALLS_TO_SHOOT) {
-              //      robot.feedQuarterTurn();
-                //    ballsShot++;
-                  //  stateTimer.reset();
-                    //currentState = AutoState.WAIT_BETWEEN_SHOTS2;
-                //} else {
-                  //  currentState = AutoState.STOP_LAUNCHER2;
-                //}
-                //break;
-
-            //case WAIT_BETWEEN_SHOTS2:
-              //  if (stateTimer.seconds() >= WAIT_BETWEEN_SHOTS_TIME) {
-                //    currentState = AutoState.SHOOT_BALL;
-               // }
-                //break;
-
-            //case STOP_LAUNCHER2:
-              //  robot.stopFeeder();
-                //robot.stopLauncher();
-                //currentState = AutoState.PARK;
-                //break;
+                robot.turnTo(-165, 0.50, 0.15);
+                robot.drive(47,0.6,0.15);
 
             case PARK:
                 currentState = AutoState.DONE;
